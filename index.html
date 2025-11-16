@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dars Davomati 8-V</title>
+<style>
+body {
+  margin:0; font-family:Arial,sans-serif;
+  background: linear-gradient(135deg,#d7e7ff,#eef3ff);
+  overflow-x:hidden;
+}
+
+/* GLASS TEMPLATE */
+.glass {
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.40);
+  box-shadow: 0 8px 32px rgba(0,80,255,0.25);
+}
+
+/* LOGIN PAGE */
+#loginPage {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  height:100vh; padding:20px; text-align:center;
+  opacity:0; transform:translateY(-50px);
+  animation:slideDown 1s forwards;
+}
+#loginPage h2 {
+  font-size:32px; font-weight:bold; margin-bottom:20px; color:#005cff;
+  text-shadow:0 0 15px rgba(0,120,255,0.45);
+}
+#passwordInput {
+  width:350px; padding:14px; font-size:18px; border:none;
+  outline:none; border-radius:14px;
+  background:rgba(255,255,255,0.5); backdrop-filter:blur(10px);
+  box-shadow:0 5px 20px rgba(0,70,255,0.3);
+  margin-bottom:15px;
+}
+#enterBtn {
+  padding:14px 28px; font-size:18px; border:none; cursor:pointer;
+  border-radius:14px; color:white; background:#0077ff;
+  box-shadow:0 5px 20px rgba(0,80,255,0.4);
+  transition:0.3s ease;
+}
+#enterBtn:hover { transform:scale(1.08); background:#3392ff; }
+
+/* MAIN PAGE */
+#mainPage {
+  display:none; flex-direction:column; align-items:center; padding:15px; width:100%;
+}
+
+/* HEADINGS */
+h2 { text-align:center; color:#0047ad; font-size:26px; text-shadow:0 0 10px rgba(0,100,255,0.25); }
+#date { text-align:center; font-size:18px; margin-bottom:15px; color:#0050c9;font-weight:bold; }
+
+/* STUDENT LIST */
+.student {
+  width:95%; padding:15px; margin:10px auto; border-radius:18px;
+  display:flex; justify-content:space-between; align-items:center;
+  opacity:0; transform:translateY(-50px);
+  background:rgba(255,255,255,0.35); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.4);
+  box-shadow:0 8px 30px rgba(0,80,255,0.35);
+  transition: all 0.8s cubic-bezier(0.68,-0.55,0.27,1.55);
+}
+.student.show { opacity:1; transform:translateY(0); }
+.student span { color:#003a8c; font-weight:bold; font-size:16px; text-transform:capitalize; }
+
+/* BUTTONS */
+.btn { padding:7px 14px; border:none; border-radius:10px; color:white; cursor:pointer; font-weight:bold; transition:.25s; }
+.yok { background:rgba(255,60,60,0.85); box-shadow:0 3px 13px rgba(255,0,0,0.4); }
+.bor { background:rgba(0,200,80,0.9); box-shadow:0 3px 13px rgba(0,200,90,0.4); }
+.btn:active { transform:scale(0.93); }
+
+/* TAYYORLASH */
+#prepareBtn {
+  width:95%; max-width:600px; padding:15px; border:none;
+  font-size:18px; margin-top:15px; color:white; cursor:pointer;
+  border-radius:18px; background:#006eff; font-weight:bold;
+  box-shadow:0 6px 22px rgba(0,70,255,0.45);
+  opacity:0; transform:translateY(-50px);
+  transition:.8s ease;
+}
+#prepareBtn.show { opacity:1; transform:translateY(0); }
+#prepareBtn:hover { transform:scale(1.05); background:#328cff; }
+
+/* RESULT BOX */
+#resultBox {
+  display:none; padding:20px; border-radius:20px; margin-top:25px;
+  width:95%; max-width:600px; position:relative;
+  backdrop-filter:blur(14px); background:rgba(255,255,255,0.35);
+  border:1px solid rgba(255,255,255,0.4);
+  box-shadow:0 10px 40px rgba(0,80,255,0.35);
+  opacity:0; transform:translateY(-50px);
+  transition:.8s ease;
+}
+#resultBox.show { display:block; opacity:1; transform:translateY(0); }
+
+#liveDate { text-align:center; font-weight:bold; margin-bottom:10px; color:#003b9e; }
+#resultText { white-space:pre-line; font-weight:bold; color:#002b6e; margin-bottom:10px; }
+#summary { text-align:center; font-weight:bold; margin-top:10px; }
+
+#copyBtn {
+  margin-top:15px; width:100%; padding:12px;
+  border:none; border-radius:12px; background:#4caf50;
+  color:white; font-size:16px; font-weight:bold;
+  cursor:pointer; box-shadow:0 5px 22px rgba(0,150,0,0.35);
+  transition:.3s;
+}
+#copyBtn:hover { transform:scale(1.05); }
+
+/* ANIMATION */
+@keyframes slideDown { 0% {opacity:0; transform:translateY(-50px);} 100% {opacity:1; transform:translateY(0);} }
+
+/* DESKTOP */
+@media (min-width:900px){
+  #mainPage { width:100%; max-width:1300px; margin:0 auto; align-items:flex-start; }
+  #list, #prepareBtn, #resultBox { width:100%; max-width:1300px; }
+  .student { width:100%; padding:22px; font-size:20px; border-radius:22px; margin-bottom:18px; }
+  .student span { font-size:20px; }
+  .btn { padding:10px 22px; font-size:18px; border-radius:12px; }
+  #prepareBtn { padding:18px; font-size:20px; border-radius:22px; margin-top:25px; }
+  #resultBox { padding:30px; font-size:20px; border-radius:25px; margin-top:35px; }
+  #copyBtn { padding:15px; font-size:18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <h2>Dars Davomati 8-V</h2>
+  <input id="passwordInput" type="password" placeholder="Parolni kiriting">
+  <button id="enterBtn">Kirish</button>
+</div>
+
+<!-- MAIN -->
+<div id="mainPage">
+  <h2>Aziz ota-onalar bugun</h2>
+  <div id="date"></div>
+  <div id="list"></div>
+  <button id="prepareBtn">Tayyorlash</button>
+  <div id="resultBox">
+    <div id="liveDate"></div>
+    <div id="resultText"></div>
+    <div id="summary"></div>
+    <button id="copyBtn">Nusxa olish</button>
+  </div>
+</div>
+
+<script>
+// PASSWORD
+const loginPage=document.getElementById('loginPage');
+const mainPage=document.getElementById('mainPage');
+const pwd=document.getElementById('passwordInput');
+document.getElementById('enterBtn').onclick=check;
+pwd.addEventListener('keydown',e=>{if(e.key==="Enter")check();});
+
+function check(){
+  if(pwd.value.trim()==="8-V"){
+    loginPage.style.display="none";
+    mainPage.style.display="flex";
+    renderList();
+    setTimeout(()=>prepareBtn.classList.add("show"), students.length*100);
+  } else alert("Parol xato!");
+}
+
+// STUDENTS
+let students=[
+"Abduhalilova Shukrona","Abdurahimova Zulayho","Ahmadjonov Abdulloh",
+"Ahmadzulunov Abdunazar","Alixonova Muqaddasxon","Ashurboyev Saydjalol",
+"Bahodirjonova Sojida","Begijonova Robiya","Ibragimova Shoxsanam",
+"Ma'rufjonov Nabijon","Madaminxojayeva Munisa","Muxtorjonova Oydinoy",
+"Nizomov Muhammadaziz","Odiljonov Ubaydulloh","O'ktamova Shirinoy",
+"Qobiljonova Mohlaroy","Qodirjonov Muhammadali","Qosimov Muhammadrasul",
+"Rafuqjonov Abdurahmon","Rafuqjonov Abdulboriy","Sobirov Muhammadsodiq",
+"Tolqinboyev Abdulloh","Tolqinboyeva Oisha","Ubaydullayev Muhammadyusuf",
+"Yoqubjonov Mominjon","Ziyohiddinova Oisha"
+];
+students.sort();
+
+// DATE
+function format(n){return n<10?"0"+n:n;}
+function updateDate(){
+  const d=new Date();
+  const t=`Bugun ${format(d.getDate())}/${format(d.getMonth()+1)}/${d.getFullYear()}  ${format(d.getHours())}:${format(d.getMinutes())}:${format(d.getSeconds())}`;
+  document.getElementById("date").textContent=t;
+  document.getElementById("liveDate").textContent=t;
+}
+updateDate();
+setInterval(updateDate,1000);
+
+// RENDER STUDENTS
+function renderList(){
+  const list=document.getElementById('list');
+  list.innerHTML="";
+  const total=3000;
+  const int=total/students.length;
+
+  students.forEach((name,i)=>{
+    const d=document.createElement('div');
+    d.className="student";
+    const s=document.createElement('span');
+    s.textContent=`${i+1}. ${name}`;
+    const b=document.createElement('button');
+    b.className="btn yok";
+    b.textContent="Yo'q";
+    b.onclick=()=>{
+      if(b.textContent==="Yo'q"){b.textContent="Bor"; b.className="btn bor";}
+      else {b.textContent="Yo'q"; b.className="btn yok";}
+    };
+    d.appendChild(s);
+    d.appendChild(b);
+    list.appendChild(d);
+
+    setTimeout(()=>d.classList.add("show"), int*i);
+  });
+}
+
+// PREPARE RESULT
+const prepareBtn=document.getElementById('prepareBtn');
+prepareBtn.onclick=()=>{
+  let y=[], b=[];
+  document.querySelectorAll('.student').forEach(div=>{
+    const name=div.querySelector("span").textContent.split('. ')[1];
+    const st=div.querySelector("button").textContent;
+    st==="Bor" ? b.push(name) : y.push(name);
+  });
+
+  const res=document.getElementById('resultText');
+  res.innerHTML="";
+  if(y.length) res.innerHTML+=`❌ Darsda yo'q o'quvchilar:\n${y.join("\n")}\n\n`;
+  if(b.length) res.innerHTML+=`✅ Darsda bor o'quvchilar:\n${b.join("\n")}\n\n`;
+
+  const summary=document.getElementById('summary');
+  summary.textContent=`✅ Bor: ${b.length} | ❌ Yo'q: ${y.length}`;
+
+  const box=document.getElementById('resultBox');
+  box.style.display="block";
+  setTimeout(()=>box.classList.add("show"), 100);
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+// COPY
+document.getElementById("copyBtn").onclick=()=>{
+  const txt=`${document.getElementById("liveDate").textContent}\n${document.getElementById("resultText").innerText}\n${document.getElementById("summary").textContent}`;
+  navigator.clipboard.writeText(txt);
+  alert("Nusxa olindi!");
+};
+</script>
+
+</body>
+</html>
